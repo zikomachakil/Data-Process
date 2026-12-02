@@ -1,0 +1,11 @@
+
+GDPR Storage Limitation & Pending DSAR Audit Script (Python)
+
+Overview
+A focused data-minimization and compliance auditing utility built in Python (pandas, hashlib) designed to process raw, headerless semicolon-delimited (;) exports, pseudonymize personal identifiers, and isolate dormant accounts with open Data Subject Access Requests (DSARs).
+How It Works
+• Raw Schema Ingestion & Normalization: Parses headerless, semicolon-separated (;) database dumps and assigns a structured 9-column schema covering identity, DSAR status, login activity, and cloud region metadata.
+• Cryptographic Pseudonymization (GDPR Art. 5 & ISO 27002 Control 8.11): Applies SHA-256 hashing across direct identifiers (first_name, last_name, email, ip_address) prior to compliance filtering.
+• Step 1 — Storage Limitation Audit (GDPR Art. 5(1)(e)): Evaluates last_login_at timestamps against a configurable retention cutoff (2026-01-01) to isolate inactive user records requiring retention review or deletion (Step1_minimization.csv).
+• Step 2 — DSAR Legal Hold Filtering (GDPR Art. 15): Cross-references retention-expired accounts to isolate records with an active Pending_Access request (Step2_pending_access.csv), preventing premature deletion before a user's access request is fulfilled.
+Tech Stack: Python, Pandas, Hashlib | Standards: GDPR (Articles 5 & 15), ISO/IEC 27701
