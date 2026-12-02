@@ -3,7 +3,7 @@ import os
 import pandas as pd
 
 ## FILE DIRECTION
-INPUT_FILE   = r"C:----------------"
+INPUT_FILE   = r"C Fake Data"
 OUTPUT_STEP1 = r"C:----------------"
 OUTPUT_STEP2 = r"C:----------------"
 
